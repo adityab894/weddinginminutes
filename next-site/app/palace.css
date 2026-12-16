@@ -1,0 +1,62 @@
+.chapters{display:none}
+.immersive{height:1350svh}
+.immersive .hero{height:100svh;min-height:0;position:sticky;top:0;display:flex;align-items:flex-start;text-align:left;color:#fff7ea;--gold:#ffda96;--intro:1;padding:8vh 6vw}
+.immersive .hero>canvas{position:absolute;inset:0;width:100%;height:100%;mask-image:none!important;opacity:1!important;z-index:-2}
+.immersive .hero:before{background:linear-gradient(90deg,#1e0716eb,rgba(41,10,18,.72) 27%,transparent 68%);opacity:var(--intro)}
+.immersive .hero:after{background:linear-gradient(#1b061ca8,transparent 23%,transparent 60%,#200617d9);opacity:1;mix-blend-mode:normal;pointer-events:none}
+.immersive :is(.stage,.air,.stamp,.controls,.scroll){display:none}
+.immersive .hero :is(.label,em){color:#ffdb9f}
+.immersive .hero p{color:#fff5eb}
+.immersive .hero .play i{border-color:#fffc}
+.immersive .hero .btn{background:#9e2037;border:1px solid #ffcc8b55}
+.immersive .chapters{display:flex;position:absolute;bottom:5%;left:6vw;right:12vw;align-items:center;justify-content:space-between}
+.rail{display:flex;gap:2vw}
+.rail button,.skip,.story small{font:12px Man;letter-spacing:.12em;text-transform:uppercase;color:#ffefd9}
+.rail button{padding:15px 0;border-bottom:1px solid #fff5}
+.rail button[aria-current=step]{color:#ffdc9b;border-bottom:2px solid}
+.story{position:absolute;bottom:75px;text-shadow:0 2px 12px #2e0518}
+.story h2{margin:6px 0;font-size:clamp(40px,5vw,80px)}
+.story a{color:#ffdda5}
+.index:has(.immersive) header:not(.solid):not(.open){color:white;background:transparent}
+.index:has(.immersive) header:not(.solid):not(.open) :is(.logo,.outline){color:white;border-color:#fff9}
+.index:has(.immersive) header:not(.solid) .logo svg{color:#ffda96}
+@media(max-aspect-ratio: .88){
+.immersive .hero{justify-content:flex-end;align-items:center;padding:0 4vw 16svh}
+.immersive .hero:before{background:linear-gradient(transparent 26%,#240717da 63%,#1b0613)}
+.immersive .hero h1{font-size:min(10.4vw,5.9svh)}
+.immersive .hero .copy{text-align:center}
+.immersive .hero .label{display:none}
+.immersive .hero p{margin:1.5svh 0;font-size:13px}
+.immersive .actions{margin:auto;gap:12px}
+}
+@media(max-width:800px){
+.immersive .chapters{bottom:3%;left:4%;right:4%;flex-wrap:wrap}
+.rail{width:100%;justify-content:space-between}
+.rail button,.skip{font-size:10px;letter-spacing:.06em;padding:10px 0}
+.immersive~*{position:relative}
+.immersive .story{bottom:90px}
+.index:has(.immersive) .wa{bottom:8px;width:39px;height:39px}
+}
+@media(max-height:550px){.immersive .hero h1{font-size:8vh}.immersive .hero .label,.immersive .hero p{display:none}.immersive .actions{margin-top:12px}.immersive .hero{padding-top:100px}.immersive .chapters{bottom:1%}}
+.immersive .scroll{display:flex;color:#fff1d4;opacity:var(--intro);left:57%;bottom:5%;z-index:2}
+.immersive .chapters{pointer-events:none}
+.immersive .chapters :is(a,button){pointer-events:auto}
+@media(max-width:940px){.immersive .scroll{display:none}}
+@media(max-aspect-ratio:.88){.immersive .hero:before{background:linear-gradient(transparent 38%,#240717e0 62%,#1b0613)}}
+@media(max-width:760px){.immersive .rail button:first-child:after{content:' ↓'}}
+
+
+.rounds{position:absolute;top:100px;left:50%;translate:-50%;display:flex;align-items:center;gap:18px;background:#32101cda;backdrop-filter:blur(12px);padding:9px 17px;border:1px solid #ffdf9866;border-radius:35px;color:#ffe7b7;font:13px Man;white-space:nowrap}
+.rounds[hidden]{display:none}
+.rounds div{display:flex;gap:4px}
+.rounds button{height:32px;min-width:32px;border-radius:20px}
+.rounds button[aria-current=step]{background:#ffdf99;color:#591527}
+.rounds .auto{border:1px solid #ffdf9988;min-width:69px}
+@media(max-width:670px){.rounds{top:90px;gap:5px;padding:5px 8px;font-size:11px}.rounds button{min-width:26px;height:28px}.rounds div{gap:0}.rounds .auto{min-width:51px}}
+@media(max-width:350px),(max-height:540px){.rounds span{display:none}}
+@media(min-aspect-ratio:1/1){.rounds{top:auto;bottom:5%;left:auto;right:12%;translate:0 -56px}.rounds:not([hidden])~.chapters .story{bottom:90px}}
+@media(min-aspect-ratio:1/1) and (max-width:900px){.rounds{top:84px;bottom:auto;translate:-50%;left:50%;right:auto}}
+@media(min-aspect-ratio:1/1) and (min-width:901px){
+  .immersive .rounds{left:50%;right:auto;top:88px;bottom:auto;translate:-50% 0;padding:4px 15px}
+}
+@media(max-height:590px){.immersive .rounds{top:auto;bottom:75px;left:auto;right:3%;translate:0 0}}
