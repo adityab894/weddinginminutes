@@ -1,0 +1,13 @@
+node_modules/
+out/
+dist/
+.next/
+enquiries/
+.env*
+*.log
+*.tmp
+.film-tools/
+.encoder/
+.openai/hosting.json
+.dev.vars*
+.wrangler/

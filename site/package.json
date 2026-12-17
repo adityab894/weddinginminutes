@@ -1,0 +1,24 @@
+{
+  "name": "next-site",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack && node export.mjs",
+    "start": "next start",
+    "test": "node checks.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "html-react-parser": "^6.1.12",
+    "next": "^16.5.1",
+    "playwright": "^1.66.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "private": true
+}

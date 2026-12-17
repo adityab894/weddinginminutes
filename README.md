@@ -1,4 +1,28 @@
-# Weddings in Minutes
+# Wedding In Minutes
+
+The [current Next.js website](site/) includes the wedding reels, packages, enquiry forms and social links. [View the live site](https://wedding-in-minutes.soaringimpala32.chatgpt.site).
+
+## Run the current website
+
+Use Node.js 22.17 or newer. From the repository root, run the following commands and open [localhost:3000](http://localhost:3000).
+
+```sh
+cd site
+npm ci
+npm run dev
+```
+
+Run `npm run build` followed by `npm test` from the same directory. The tests use an in-memory database and simulate email delivery.
+
+## Production and enquiries
+
+The build produces client assets in `dist/client` and a Worker in `dist/server/index.js`. Bind the assets as `ASSETS`, bind a D1 database as `DB`, and apply the SQL migrations in `site/drizzle` in filename order. Set the Worker secret `ENQUIRY_INBOX` to the recipient address for ShipMyForm. Without this secret, the Worker saves enquiries and marks email notifications as failed.
+
+The local Next.js preview covers the interface. The Worker handles `/api/enquiries` in production. Site-specific hosting configuration and live enquiries stay out of Git.
+
+## Earlier prototypes
+
+The root-level scripts, `public/`, `next-site/` and ZIP archives are earlier versions. The following notes apply to the original static prototype.
 
 Open public/index.html directly or run `node server.cjs` with Node 22 and visit http://127.0.0.1:4173. The preview needs no installation. Keep public together when copying files.
 
