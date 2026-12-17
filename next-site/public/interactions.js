@@ -13,7 +13,7 @@ const whatsapp=document.body.dataset.phone||'' // Set the verified business numb
 $('.wa').onclick=()=>{
 if(!whatsapp)return $('#chat').showModal()
 const month=$('[name=month]')?.value
-window.open('https://wa.me/'+whatsapp+'?text='+encodeURIComponent("Hi, we're planning a wedding"+(month?' in '+month:'')+(context?' ('+context+')':'')+" and would love to know more."),'_blank','noopener')}
+window.open('https://wa.me/'+whatsapp+'?text='+encodeURIComponent("Hi, please share your reel packages for our "+($('[name=event]')?.value||"wedding or engagement")+""+(month?' in '+month:'')+(context?' ('+context+')':'')+" including deliverables and delivery times."),'_blank','noopener')}
 const slides=[['hero','A bride and groom surrounded by rose petals','Pheras','9:42','9:55'],['bride','A bride adjusting her earrings','Bridal prep','6:15','6:26'],['fire','A couple seated by the ceremonial fire','Blessings','10:05','10:19']]
 let current=0
 function slide(dir){
@@ -37,7 +37,7 @@ if($('#film')){
 let timer,index
 const film=$('#film'),pause=$('#pause')
 function frame(){
-const [photo,alt]=slides[[1,0,2][index++%3]]
+const [photo,alt]=[['engagement','Engagement ring exchange'],slides[1],slides[2],slides[0]][index++%4]
 $('#film img').src=photo+'.webp'
 $('#film img').alt=alt
 if(!reduced)$('#film img').animate([{opacity:.25},{opacity:1}],{duration:450})}
@@ -60,7 +60,7 @@ all('.map path').forEach(path=>{
 const choice=choices.find(a=>a.dataset.states.split(' ').includes(path.id)),state=path.getAttribute('aria-label')
 if(choice)path.classList.add('active')
 path.setAttribute('role','link');path.setAttribute('tabindex','0')
-const show=()=>$('output').textContent=state+' · '+(choice?.textContent||'Plan a wedding here ↗')
+const show=()=>$('output').textContent=state+' · '+(choice?.textContent||'Enquire about a shoot ↗')
 path.onmouseenter=path.onfocus=show
 path.onclick=()=>location.href=choice?.href||'/contact?for='+encodeURIComponent(state)
 path.onkeydown=e=>{if(e.key==='Enter')path.onclick()}
@@ -70,6 +70,9 @@ const form=$('form')
 if(form){
 const first=$('#first'),second=$('#second'),status=$('[role=status]'),phone=form.elements.phone
 const id=crypto.randomUUID()
+form.elements.interest.value=context
+if(context==='Engagement'&&form.elements.event)form.elements.event.value='Engagement'
+if(context==='Multiple functions')form.elements.functions.value='Multiple functions'
 $('#context').textContent=context?'Enquiring about '+context:''
 form.elements.source.value=(document.referrer||location.pathname)+' '+location.search
 if(all('[data-type]').length===0&&['Udaipur','Jaipur','Goa','Kerala','Lonavala','Alibaug','Mahabaleshwar','Rishikesh'].includes(context))form.elements.city.value=context
@@ -141,14 +144,14 @@ if(!reduced){
 const invite=document.createElement('dialog')
 invite.id='invite'
 invite.setAttribute('aria-label','Wedding invitation')
-invite.innerHTML='<img alt=""><div class="caption"><div><h2></h2><span></span></div><a class="btn" href="/contact">Plan my wedding →</a></div><div class="door"></div><div class="door right"></div><button class="close" aria-label="Close invitation">×</button>'
+invite.innerHTML='<img alt=""><div class="caption"><div><h2></h2><span></span></div><a class="btn" href="/contact">Get a content quote →</a></div><div class="door"></div><div class="door right"></div><button class="close" aria-label="Close invitation">×</button>'
 document.body.append(invite)
 arch.onclick=()=>{
   const [photo,alt,event,start,end]=slides[current]
   $('#invite img').src=photo+'.webp'
   $('#invite img').alt=alt
   $('#invite h2').textContent=event
-  $('#invite .caption span').textContent=start+' PM  ·  Reel delivered at '+end+' PM'
+  $('#invite .caption span').textContent=start+' PM  ·  Sample delivery at '+end+' PM'
   invite.showModal()
   arch.setAttribute('aria-expanded','true')
 }
@@ -177,4 +180,5 @@ petalMask.textContent=`
   .intro canvas{opacity:.55}
 }`
 document.head.append(petalMask)
+
 

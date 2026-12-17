@@ -181,7 +181,7 @@ export function Hero(){
       {watching&&<Reels viewer index={index} running/>}
       <div className="viewerActions">
         <button aria-label="Previous reel" onClick={()=>move(-1)}><Arrow back/></button>
-        <div aria-live="polite"><h3>{title}</h3><small>Stock footage · Pexels</small></div>
+        <div aria-live="polite"><h3>{title}</h3><a className="originalReel" href="https://www.instagram.com/wedding_in_minutes/reel/Dg9LVxjo_YY/" target="_blank" rel="noopener noreferrer">Full reel on Instagram ↗</a></div>
         <button aria-label="Next reel" onClick={()=>move(1)}><Arrow/></button>
       </div>
     </dialog>

@@ -47,7 +47,8 @@ for(const route of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest
   const html=await result.text()
   if(route==='/'){
     assert.doesNotMatch(html,/Where are you|All destinations|Watch reel|class="slider"|class="progress"|background reel/)
-    for(const item of ['Explore packages','Scroll to explore','The celebration','/iphone-wedding.webp','/celebration.mp4','/mandap.mp4','/courtyard.mp4'])assert(html.includes(item),item)
+    for(const item of ['Explore packages','Scroll to explore','The entrance','/iphone-wedding.webp','/sangeet-couple.mp4','/sangeet-stage.mp4','/sangeet-party.mp4','/wedding_in_minutes/reel/Dg9LVxjo_YY/'])assert(html.includes(item),item)
+    assert.doesNotMatch(html,/\/(celebration|mandap|courtyard)\.(mp4|webp)|Stock footage · Pexels/)
   }
   assert.match(html,/© 2026 Wedding In Minutes\. All rights reserved\./)
   assert.match(html,/href="\/policies">Privacy Policy/)

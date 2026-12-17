@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),fs=require('fs'),assert=require('node:ass
 const b=await chromium.launch({channel:'chrome',headless:true})
 try{
 const p=await b.newPage()
-const url=process.env.TEST_URL||'http://127.0.0.1:4197/'
+const url=process.env.TEST_URL||'http://127.0.0.1:4201/'
 p.on('pageerror',e=>console.error(e))
 p.setDefaultTimeout(10000)
 for(const width of [1440,390]){
@@ -33,6 +33,9 @@ assert.equal((await p.request.get(url+(f==='index'?'':f))).status(),200)
 console.log('done')
 }finally{await b.close()}
 })()
+
+
+
 
 
 

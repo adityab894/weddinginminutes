@@ -1,37 +1,23 @@
-import parse from 'html-react-parser'
-import content from '../../content.cjs'
-import Atmosphere from '../Atmosphere'
+import {pages,Site} from '../Pages'
 import {notFound} from 'next/navigation'
 
-const {pages,header,footer}=content
 export const dynamicParams=false
 export function generateStaticParams(){
   return Object.keys(pages).map(key=>({slug:key==='index'?[]:[key]}))
 }
-async function getPage(params){
+async function getId(params){
   const {slug=[]}=await params
   const key=slug.join('/')||'index'
   if(!Object.hasOwn(pages,key))notFound()
-  return pages[key]
+  return key
 }
 export async function generateMetadata({params}){
-  const {title,desc,photo}=await getPage(params)
-  return {title:title+' | Weddings in Minutes',description:desc,openGraph:{images:['/'+(photo||'hero')+'.webp']}}
-}
-function Section({html}){
-  // Only trusted markup from the local content catalogue is parsed.
-  return parse(html.replace(/href="index.html/g,'href="/').replace(/href="([\w-]+)\.html/g,'href="/$1'))
+  const [title,description,image]=pages[await getId(params)]
+  return {
+    metadataBase:new URL(process.env.SITE_URL||'http://127.0.0.1:4204'),
+    title:title+' | Wedding in Minutes',description,openGraph:{images:['/'+image+'.webp']}
+  }
 }
 export default async function WeddingPage({params}){
-  const page=await getPage(params)
-  return <div className={page.key}>
-    <Section html={header}/>
-    <main>
-      <Section html={page.intro}/>
-      <Section html={page.body}/>
-      <Section html={page.cta}/>
-    </main>
-    <Section html={footer}/>
-    <Atmosphere home={page.key==='index'}/>
-  </div>
+  return <Site id={await getId(params)}/>
 }

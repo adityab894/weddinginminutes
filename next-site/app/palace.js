@@ -1,3 +1,4 @@
+import {createGathering} from './gathering.js'
 import {createCouple} from './couple.js'
 import * as T from 'three'
 
@@ -212,6 +213,7 @@ export function mount(hero){
     f.scale.set(.115,.32,.115);flames.push(f);scene.add(f)
   }
   const pose=createCouple(scene,shade)
+  const shower=createGathering(scene,{use:node=>{parent=node},ball,box,rod,shade})
   // A floral backdrop with gold strands behind the ceremony.
   box(0x640e23,0,3.14,-29.19,6.5,5.12,.18)
   for(let j=-14;j<=14;j++){
@@ -268,6 +270,7 @@ export function mount(hero){
 
     const p=scroll<.32?scroll*2.53:.8096+.15*journey+.0404*settle
     pose(journey,settle)
+    shower(journey,settle)
     const current=Math.min(7,Math.floor(journey*7)+1)
     meter.hidden=scroll<.28
     if(roundIndex!==current){
@@ -282,7 +285,7 @@ export function mount(hero){
     const enter=smooth(p/.29),inside=smooth((p-.32)/.54)
     const z=p<.35?T.MathUtils.lerp(mobile?27:23,1,p/.35):T.MathUtils.lerp(1,-20.7,(p-.35)/.65)
     cam.fov=mobile?62:48-3*settle
-    cam.position.set((mobile?0:-4.1)*(1-enter)+Math.sin(inside*PI)*1.42+px*.35,2.24+(1-enter)*1.32+Math.sin(inside*PI)*.78+py*.12+approach*1.58-settle*1.16,z+approach*(mobile?3.35:1.54)-settle*(mobile?1.67:2.61))
+    cam.position.set((mobile?0:-4.1)*(1-enter)+Math.sin(inside*PI)*1.42+px*.35,2.24+(1-enter)*1.32+Math.sin(inside*PI)*.78+py*.12+approach*1.58-settle*1.16,z+approach*(mobile?5.4:1.54)-settle*(mobile?2.08:1.28))
     cam.lookAt(0,2.75+(1-enter)*3.02-approach*.99+settle*.53,T.MathUtils.lerp(Math.min(0,z-9),-26,approach))
     cam.setViewOffset(w,h,mobile?0:-w*.204*(1-enter),mobile?h*.168*(1-enter):0,w,h)
     sky.position.copy(cam.position)
@@ -334,7 +337,7 @@ export function mount(hero){
     if(e.pointerType==='touch')return
     px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;request()
   },opts)
-  canvas.setAttribute('aria-label','Palace wedding in 3D. Scroll or use the four chapter buttons to explore.')
+  canvas.setAttribute('aria-label','Palace wedding in 3D. A pandit and family shower the couple with petals during seven pheras. Scroll or use the four chapter buttons to explore.')
   hero.prepend(canvas)
   tour.classList.add('immersive')
   resize()
@@ -348,6 +351,8 @@ export function mount(hero){
   canvas.addEventListener('webglcontextlost',cleanup,opts)
   return cleanup
 }
+
+
 
 
 

@@ -9,7 +9,7 @@ const rings=[
   [293,68,103,9],[312,47,99,-43],[324,22,91,-69],[328,1,83,-82]
 ]
 const bump=(x,w)=>Math.exp(-x*x/(w*w))
-export function sculpt(node,bride,texture){
+export function sculpt(node,bride,texture,tile=null){
   const geo=new T.PlaneGeometry(1,1,80,64)
   const {position,uv}=geo.attributes
   for(let i=0;i<position.count;i++){
@@ -29,7 +29,10 @@ export function sculpt(node,bride,texture){
     }
     position.setXYZ(i,x*.00123,(161-y)*.00123,z*.00137)
     const v=bride?y*.962+7:y
-    uv.setXY(i,((bride?526:185)+x*(bride?.969:.946))/700,1-v/350)
+    if(tile!==null){
+      const width=[.683,.636,.686,.656,.65,.65,.68][tile]
+      uv.setXY(i,((tile%4)*200+100+x*width)/800,1-(Math.floor(tile/4)*200+y*.59-3)/400)
+    }else uv.setXY(i,((bride?526:185)+x*(bride?.969:.946))/700,1-v/350)
   }
   geo.computeVertexNormals()
   const surface=new T.MeshStandardMaterial({map:texture,roughness:.85,emissiveMap:texture,emissive:0x555555})
@@ -50,3 +53,4 @@ export function dress(node,texture,bride,profile,repeats=3,fold=.025){
   geo.computeVertexNormals()
   node.add(new T.Mesh(geo,new T.MeshStandardMaterial({map:texture,side:T.DoubleSide,roughness:.68})))
 }
+

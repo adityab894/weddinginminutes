@@ -3,9 +3,9 @@
 import {useEffect,useRef,useState} from 'react'
 
 export const reels=[
-  {id:'celebration',title:'The celebration',alt:'A groom lifts his smiling bride in front of a red and gold backdrop'},
-  {id:'courtyard',title:'The bride',alt:'A bride turns in an outdoor courtyard, her veil moving behind her'},
-  {id:'mandap',title:'The ceremony',alt:'The couple and their family make offerings beside the sacred fire'}
+  {id:'sangeet-couple',title:'The entrance',alt:'A couple in silver and black take the stage at their sangeet'},
+  {id:'sangeet-stage',title:'Sangeet night',alt:'Friends and family perform for the couple under colourful stage lights'},
+  {id:'sangeet-party',title:'The dance floor',alt:'The bride dances and the crowd joins in at the sangeet'}
 ]
 const fadeMs=1000
 

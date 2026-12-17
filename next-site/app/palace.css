@@ -60,3 +60,22 @@
   .immersive .rounds{left:50%;right:auto;top:88px;bottom:auto;translate:-50% 0;padding:4px 15px}
 }
 @media(max-height:590px){.immersive .rounds{top:auto;bottom:75px;left:auto;right:3%;translate:0 0}}
+.packages .blocks{margin-bottom:0}
+.packages article{display:flex;flex-direction:column}
+.packages article p{display:flex;flex-direction:column;flex:1}
+.packages article .btn{margin-top:auto;border:1px solid #dca275}
+.questions summary{padding:22px 0;display:flex;justify-content:space-between;font-size:18px}
+.questions details{border-bottom:1px solid #b98c6570}
+.questions details[open] summary:after{content:'−'}
+.questions h2,.samples p{margin-bottom:36px}
+.samples .card{aspect-ratio:9/14}
+.samples .card img{object-position:68% center}
+.samples .card:first-child img{object-position:center}
+#film img[src="engagement.webp"]{object-position:center}
+.engagements section .play{color:var(--red)}
+.engagements section .play i{border-color:currentColor}
+.timeline article{color:#29170e}
+.process .timeline{background:linear-gradient(#fae5bb,#fff4e7 50%,#40222b 65%,#190f1a)}
+.hero .copy p{max-width:42vw}
+@media(max-width:760px){.hero .copy p{max-width:89vw}.hero .copy p br{display:none}.hero .copy p br:after{content:' '}.hero .actions{gap:13px}.hero .actions .btn{padding:0 15px}.immersive .hero .copy .label{display:flex;font-size:8px}.immersive .hero .copy h1{font-size:min(13vw,6.7svh)}}
+@media(max-height:550px){.immersive .hero .copy .label{display:flex;font-size:9px;margin-bottom:8px}}

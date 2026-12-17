@@ -1,25 +1,31 @@
-# Weddings in Minutes • Next.js
+# Wedding in Minutes
 
-Use Node 22.17 or later. Run npm ci and npm run dev from this directory. For a local production preview, run npm run build followed by npm start -- -H 127.0.0.1 -p 4197. Open http://127.0.0.1:4197. With Chrome installed, npm test checks the local production preview and writes synthetic test enquiries.
+This Next.js preview uses the new brief for a destination wedding content and social media team backed by Reels In Minutes. The previous 3D website is preserved separately. Its unused modules in the original workspace are excluded from the handover archive.
 
-## Implementation
+## Local preview
 
-- app/[[...slug]]/page.jsx statically generates 31 routes using shared React server components. The local catalogue in content.cjs and invitation.cjs retains the original HTML templates. Only trusted local markup belongs here.
-- app/Atmosphere.jsx handles perspective cards and dynamically loads the Three.js palace in app/palace.js on the homepage and app/petals.js elsewhere. WebGL2 draws curved petals with instancing. Reduced motion disables animation. The CSS and image layers remain usable without WebGL.
-- public/interactions.js retains the original browser controls. Navigation uses full page links. Old .html URLs redirect to the new routes.
-- app/api/enquiries/route.js stores JSON on the local filesystem under enquiries. Use example details only. Set WHATSAPP_NUMBER to a verified business number including country code, digits only, before building to activate chat.
+Use Node 22.17 or later. Run `npm ci`, `npm run build` and `npm start -- -H 127.0.0.1 -p 4204`. Visit http://127.0.0.1:4204. With Chrome installed, run `npm test` and `node cinema-test.cjs` while this server is running. Tests save synthetic local briefs.
 
-## Before publication
+## Hero reels
 
-This is a local preview. Replace the artwork and showreel with approved media. Review cultural copy, map boundaries, legal text, accessibility and performance. Connect a production database, anti-spam measures, consent workflows and delivery services before collecting real enquiries. The original generated artwork prompts are in Artwork.md.
+The homepage uses three live-action Indian wedding clips from Pexels, trimmed, graded and encoded as silent H.264 video. They illustrate the service. The people shown are not presented as studio clients. The gallery on the Reel ideas page still uses generated concept imagery.
 
+| Hero file in public | Original Pexels video |
+| --- | --- |
+| celebration.mp4 | [Groom lifting the bride, 14988161](https://www.pexels.com/video/14988161/) |
+| portrait.mp4 | [Bridal portrait by Suresh Photography, 36490996](https://www.pexels.com/video/elegant-indian-bride-in-traditional-attire-36490996/) |
+| ritual.mp4 | [Wedding ceremony, 14299460](https://www.pexels.com/video/14299460/) |
 
-## Scroll tour
+Review the [Pexels license](https://www.pexels.com/license/) before changing how these clips are presented. Avoid implying endorsement. Use client-approved footage to showcase the studio's own work.
 
-The main palace is procedural geometry built in app/palace.js. Scroll forward or backward to drive the camera, or select Arrival, Courtyard, Mandap or Pheras. Skip tour goes straight to the services introduction. The two figures in app/couple.js use original facial and fabric textures mapped to geometry in app/tailoring.js. Each figure has articulated joints and a two-segment leg rig. Scroll controls seven complete circuits of the sacred fire. Select a numbered phera to jump, or use Play, Pause and Replay for hands-free viewing. The couple turns inward for a final portrait pose. This is an artistic interpretation and does not prescribe a ritual sequence. The earlier photographic imagery remains in the fallback and galleries. Artwork.md documents the previous invitation design retained for reduced motion and WebGL fallback.
+Each MP4 has a matching WebP poster taken from the footage. The portrait uses a sharp frame three seconds in. For replacements use 16:9 MP4s with fast start, check phone crops and update app/Reels.jsx, the stock credit in app/Studio.jsx and this source list. The hero keeps the current frame until the next video is ready. It then overlaps playback for one second. Reduced-motion and data-saving visitors can start the player manually.
 
-Run tour-test.cjs with TEST_URL set to http://127.0.0.1:4197/ for a screenshot pass against Next.js. Without TEST_URL it renders the scene in an isolated browser fixture. Use npm test to check the other routes and the local form.
+## Edit the site
 
-
-Run node verify-rounds.mjs to check the angular distance covered by each figure in both scroll directions.
-
+- app/collections.js contains the three draft packages, destination slides, reel ideas, process, FAQs and journal entries.
+- app/catalogue.js contains the destination and tradition guides.
+- app/Pages.jsx defines the page catalogue, server components and copy. app/Studio.jsx contains the interactive components and package selection. app/studio.css controls layout and appearance.
+- The three collections and social publishing options are drafts. Confirm the exact inclusions, turnaround, naming and approval process before publication. No fixed prices or guaranteed reach are advertised.
+- Set SITE_URL to the production origin before building for publication. Set WHATSAPP_NUMBER to the verified business number including country code, digits only, to enable sharing the saved brief via WhatsApp.
+- app/api/enquiries/route.js stores sample briefs under enquiries on the local server. This demo sends no email or CRM notification, grants no account access and publishes no posts. Use a secure production storage and notification service before handling real information. Add spam protection and approved privacy terms.
+- Gallery previews are concept sequences made from original generated stills. Replace these with approved wedding work before launch. The social service is presented to customers, and actual social publishing is handled by the team outside this site.

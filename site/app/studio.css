@@ -45,12 +45,16 @@ nav a:hover,nav a[aria-current],footer a:hover,.scroll:hover,.place:hover,.viewe
 .shot.outgoing{z-index:1;opacity:1}
 .shot video{display:block;width:100%;height:100%;object-fit:cover}
 
-.cinema .mandap video{object-position:55% center}
+.cinema .shot video{object-position:center 33%}
+.cinema .sangeet-stage video{object-position:center 53%}
+.cinema .sangeet-party video{object-position:center 40%}
+.screening .originalReel{font-size:12px;color:var(--gold);display:inline-block;padding:5px 0}
+.screening .originalReel:hover{text-decoration:underline}
 .place span{animation:unveil .7s ease}
 @media(min-width:901px){
   .cinema .shot video{
-    margin-left:22%;width:78%;
-    mask-image:linear-gradient(90deg,transparent,#0005 12%,black 38%)
+    margin-left:auto;width:clamp(49%,106svh,62%);
+    mask-image:linear-gradient(90deg,transparent,#0006 11%,black 31%)
   }
 
   .hero:after{background:linear-gradient(90deg,#150306e8,#240609bf 30%,#21060917 61%,transparent 78%),linear-gradient(#130406aa,transparent 25%,transparent 60%,#150306c4)}
@@ -102,8 +106,9 @@ body:has(dialog[open]){overflow:hidden}
 .viewerActions button{min-height:44px;padding:0 4px}
 .viewerBody small,.viewerHead small{font-size:9px;color:var(--gold)}
 .frame{animation:unveil .4s}
-.screening{width:min(94vw,119svh,1360px);height:fit-content;background:#1c0c0f;overflow:auto}
-.projection{position:relative;width:100%;aspect-ratio:16/9;max-height:67svh}
+.screening{width:min(94vw,max(350px,38svh));height:fit-content;background:#1c0c0f;overflow:auto}
+.screening .viewerActions h3{font-size:clamp(22px,3.4svh,31px)}
+.projection{position:relative;width:100%;height:min(67svh,148vw)}
 .projection .live{pointer-events:auto}
 .projection video{object-fit:contain;background:black}
 .projection p{position:absolute;inset:20% 0 auto;background:#210b0ede}
@@ -215,12 +220,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.85 Man}
   header,header.solid,header.open{height:72px}
   .hero{align-items:flex-end;min-height:688px;padding-bottom:112px}
   .heroText{max-width:100%}
-  .cinema :is(.celebration,.courtyard) video{
-    height:75%;object-position:51.5% center;
-    mask-image:linear-gradient(black 65%,transparent)
+  .cinema .shot video{
+    height:87%;object-position:center 43%;
+    mask-image:linear-gradient(black 66%,transparent)
   }
 
-  .cinema .mandap video{object-position:51% center}
   .screening h3{font-size:25px}
   .hero:after{background:linear-gradient(#10030699,transparent 24%,#17050634 40%,#190509db 70%,#1a040be8)}
   .hero h1{font-size:min(11.7vw,72px)}

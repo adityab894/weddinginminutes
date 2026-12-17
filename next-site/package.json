@@ -6,7 +6,7 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "test": "node test.cjs"
+    "test": "node studio-test.cjs"
   },
   "keywords": [],
   "author": "",

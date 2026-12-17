@@ -4,4 +4,6 @@ enquiries/
 .env*
 *.log
 *.tmp
+.film-tools/
+.encoder/
 

@@ -9,7 +9,7 @@ const {pages,header}=require('./content.cjs')
 if(!process.env.TEST_URL)await p.route('http://local/**',route=>{
 const name=route.request().url().slice(13)
 if(!name)return route.fulfill({contentType:'text/html',body:'<meta charset=utf-8><style>'+['style','invitation','palace'].map(x=>fs.readFileSync('app/'+x+'.css')).join('')+'</style><body class="index">'+header+pages.index.body+'<script type=module>import {mount} from "/palace.js";mount(document.querySelector(".hero"))</script>'})
-if(name==='palace.js'||name==='couple.js'||name==='tailoring.js')return route.fulfill({contentType:'text/javascript',body:fs.readFileSync('app/'+name,'utf8').replace("'three'","'/three.module.js'")})
+if(name==='palace.js'||name==='couple.js'||name==='tailoring.js'||name==='gathering.js')return route.fulfill({contentType:'text/javascript',body:fs.readFileSync('app/'+name,'utf8').replace("'three'","'/three.module.js'")})
 return route.fulfill({path:(name.startsWith('three.')?'node_modules/three/build/':'public/')+name})
 })
 await p.goto(process.env.TEST_URL||'http://local/')
@@ -19,7 +19,7 @@ await p.setViewportSize({width,height:width===390?844:660})
 for(const [i,stop] of [.365,.455,.545,.635,.725,.815,.905,1].entries()){
 await p.evaluate(t=>window.scrollTo({top:(document.querySelector('.tour').offsetHeight-document.querySelector('.hero').clientHeight)*t,behavior:'instant'}),stop)
 await p.waitForFunction(index=>document.querySelector('.rounds [aria-current=step]')?.textContent===String(Math.min(7,index+1)),i,{timeout:10000})
-await p.waitForTimeout(850)
+await p.waitForTimeout(750)
 await p.screenshot({path:'tour-'+width+'-'+i+'.jpg'})
 console.log(width,i,await p.locator('.rail [aria-current=step]').textContent())
 }
@@ -33,6 +33,8 @@ console.log('Replay, pause and jump passed')
 }
 }finally{await b.close()}
 })()
+
+
 
 
 

@@ -1,0 +1,39 @@
+1:"$Sreact.fragment"
+2:I[7121,[],""]
+3:I[4581,[],""]
+a:"static/chunks/app/%5B%5B...slug%5D%5D/page-22018b92e66dc9f1.js"
+b:I[9739,["340","$a"],"Header"]
+c:I[9739,["340","$a"],"Arrow"]
+d:I[9739,["340","$a"],"Gallery"]
+e:I[5237,["340","$a"],"Rings"]
+f:I[9739,["340","$a"],"Logo"]
+19:"ViewportBoundary"
+1a:I[484,[],"$19"]
+1b:"MetadataBoundary"
+1c:I[484,[],"$1b"]
+1d:"$Sreact.suspense"
+:HL["/_next/static/css/b061007a2a8a502d.css","style"]
+:HL["/creator.webp","image",{"fetchPriority":"high"}]
+5:X
+8:X
+8:C
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$Lb",null,{"active":"about"}],["$","main",null,{"id":"top","children":[["$","section",null,{"className":"inner","children":[["$","img",null,{"alt":"","className":"cover creator","src":"/creator.webp","fetchPriority":"high"}],["$","div",null,{"children":[["$","small",null,{"className":"eyebrow","children":"Wedding in Minutes"}],["$","h1",null,{"children":"About us"}],["$","p",null,{"children":"Wedding in Minutes is a wedding content and social media team backed by Reels In Minutes."}]]}]]}],[["$","section",null,{"className":"section prose","children":[["$","small",null,{"className":"eyebrow","children":"Backed by Reels In Minutes"}],["$","h2",null,{"children":"You know the people. We learn the details."}],[["$","p","Who will start the dancing? Who’s flying in as a surprise? Which family tradition happens before the guests arrive? Those are the questions we ask before a shoot.",{"children":"Who will start the dancing? Who’s flying in as a surprise? Which family tradition happens before the guests arrive? Those are the questions we ask before a shoot."}],["$","p","We’re a team of content creators and editors working across India. We join you at the celebration, shoot in vertical format and share the edits with you or publish them on your behalf.",{"children":"We’re a team of content creators and editors working across India. We join you at the celebration, shoot in vertical format and share the edits with you or publish them on your behalf."}],["$","p","Your wedding stays yours. You decide what we film, who approves the content and what goes online.",{"children":"Your wedding stays yours. You decide what we film, who approves the content and what goes online."}]],["$","a",null,{"className":"btn","href":"/process","children":["See how it works",["$","$Lc",null,{}]]}]]}],["$","$Ld",null,{}]],["$","section",null,{"className":"section end","children":[["$","$Le",null,{}],["$","div",null,{"children":[["$","small",null,{"children":"Wedding in Minutes"}],["$","h2",null,{"children":["Tell us about ",["$","em",null,{"children":"your wedding."}]]}],["$","a",null,{"className":"btn","href":"/contact","children":["Start your brief",["$","$Lc",null,{}]]}]]}]]}]]}],["$","footer",null,{"children":[["$","div",null,{"className":"signature","children":[["$","$Lf",null,{}],["$","p",null,{"children":["Wedding films for your feed.",["$","br",null,{}],"Backed by Reels In Minutes."]}]]}],["$","div",null,{"children":[["$","small",null,{"children":"Discover"}],["$","a",null,{"href":"/services","children":"Our services"}],["$","a",null,{"href":"/stories","children":"Reel ideas"}],["$","a",null,{"href":"/packages","children":"Packages"}],["$","a",null,{"href":"/process","children":"How it works"}]]}],["$","div",null,{"children":["$L10","$L11","$L12","$L13","$L14"]}],"$L15","$L16"]}]],null,"$L17"]}],"p":"$@18","v":null,"s":"$5"}}]]
+6:[["children",{"s":{"n":"slug","t":"oc","k":"about","s":["_not-found","_global-error"]},"h":131168,"d":{"r":["$","$1","c",{"children":[null,["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}]}]]}],"p":"$@7","v":"$8","s":"$5"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":262224,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/css/b061007a2a8a502d.css","precedence":"next"}]],["$","html",null,{"lang":"en-IN","children":["$","body",null,{"data-phone":"","children":["$","$L2",null,{"parallelRouterKey":"children","template":["$","$L3",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]}]}]]}],"p":"$@4","v":null,"s":"$5"},"c":"$Q6"},"h":{"r":["$","$1","h",{"children":[null,["$","$L1a",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L1c",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$1d",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"About us | Wedding in Minutes"}],["$","meta","1",{"name":"description","content":"Wedding in Minutes is a wedding content and social media team backed by Reels In Minutes."}],["$","meta","2",{"property":"og:title","content":"About us | Wedding in Minutes"}],["$","meta","3",{"property":"og:description","content":"Wedding in Minutes is a wedding content and social media team backed by Reels In Minutes."}],["$","meta","4",{"property":"og:image","content":"https://wedding-in-minutes.soaringimpala32.chatgpt.site/creator.webp"}],["$","meta","5",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","6",{"name":"twitter:title","content":"About us | Wedding in Minutes"}],["$","meta","7",{"name":"twitter:description","content":"Wedding in Minutes is a wedding content and social media team backed by Reels In Minutes."}],["$","meta","8",{"name":"twitter:image","content":"https://wedding-in-minutes.soaringimpala32.chatgpt.site/creator.webp"}]]}]}],null]}],null]}],"p":"$@1e","v":null,"s":"$5"}},"u":"$@1f","b":"wHQdggyCbK99szUgXcMHf"}
+20:I[484,[],"OutletBoundary"]
+10:["$","small",null,{"children":"Coverage"}]
+11:["$","a",null,{"href":"/destinations","children":"Destinations"}]
+12:["$","a",null,{"href":"/india","children":"Weddings of India"}]
+13:["$","a",null,{"href":"/engagements","children":"Engagements"}]
+14:["$","a",null,{"href":"/luxury","children":"Private coverage"}]
+15:["$","div",null,{"children":[["$","small",null,{"children":"Studio"}],["$","a",null,{"href":"/about","children":"About us"}],["$","a",null,{"href":"/journal","children":"Field notes"}],["$","a",null,{"href":"/partners","children":"Work with us"}],["$","a",null,{"href":"/contact","children":"Enquire now ↗"}]]}]
+16:["$","div",null,{"className":"footnote","children":[["$","span",null,{"children":"2026 All rights reserved @reelsinminutes"}],["$","a",null,{"href":"/policies","children":"Privacy & terms"}],["$","a",null,{"href":"#top","children":"Back to top ↑"}]]}]
+17:["$","$L20",null,{"children":["$","$1d",null,{"name":"Next.MetadataOutlet","children":"$@21"}]}]
+5:300
+21:null
+1f:true
+5:C
+7:"$undefined"
+4:"$undefined"
+1e:"$undefined"
+18:"$undefined"

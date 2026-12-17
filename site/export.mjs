@@ -7,7 +7,8 @@ for(const file of readdirSync('out').filter(f=>f.endsWith('.html'))){
 if(!pages['/']||!pages['/contact']||Object.keys(pages).length<33)throw Error('Missing Next.js pages')
 mkdirSync('dist/server',{recursive:true})
 // Only ship the current films. The original portraits stay in the studio archive.
-const retired=new Set(['creator.webp','portrait.mp4','portrait.webp','ritual.mp4','ritual.webp'])
+const retired=new Set(['creator.webp','portrait.mp4','portrait.webp','ritual.mp4','ritual.webp',
+  'celebration.mp4','celebration.webp','courtyard.mp4','courtyard.webp','mandap.mp4','mandap.webp'])
 // All navigation uses plain links and the Worker serves the rendered HTML.
 // Avoid shipping duplicate pages and static Next router prefetch payloads.
 cpSync('out','dist/client',{recursive:true,filter:path=>{
