@@ -46,6 +46,8 @@ for(const route of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest
   assert.equal(result.status,200,route)
   const html=await result.text()
   if(route==='/'){
+    assert.match(html,/<button [^>]*aria-haspopup="dialog"[^>]*aria-controls="wedding-films"/)
+    assert.match(html,/<dialog [^>]*id="wedding-films"[^>]*closedby="any"/)
     assert.doesNotMatch(html,/Where are you|All destinations|Watch reel|class="slider"|class="progress"|background reel/)
     for(const item of ['Explore packages','Scroll to explore','The entrance','/iphone-wedding.webp','/sangeet-couple.mp4','/sangeet-stage.mp4','/sangeet-party.mp4','/wedding_in_minutes/reel/Dg9LVxjo_YY/'])assert(html.includes(item),item)
     assert.doesNotMatch(html,/\/(celebration|mandap|courtyard)\.(mp4|webp)|Stock footage · Pexels/)

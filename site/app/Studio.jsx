@@ -163,17 +163,23 @@ export function Hero(){
     </div>
     <div className="heroFoot">
       <a className="scroll" href="#reels">Scroll to explore <span>↓</span></a>
-      <button className="place" onClick={watch} aria-label={'Watch '+title}>
+      <button className="place" onClick={watch} aria-label={'Watch '+title} aria-haspopup="dialog" aria-controls="wedding-films">
         <svg width="18" height="17" viewBox="0 0 20 18" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><rect x="1" y="1" width="18" height="16" rx="2"/><path d="M5 1v16M15 1v16M1 6h4M1 12h4M15 6h4M15 12h4M5 9h10"/></svg>
         <span key={id}>{title}</span>
       </button>
     </div>
-    <dialog className="screening" ref={viewer} aria-label="Indian wedding films"
+    <dialog id="wedding-films" className="screening" ref={viewer} aria-label="Indian wedding films" closedby="any"
       onClose={()=>setWatching(false)}
       onKeyDown={e=>{
-        if(e.target.tagName==='VIDEO')return
-        if(e.key==='ArrowRight')move(1)
-        if(e.key==='ArrowLeft')move(-1)
+        if(e.target.tagName==='VIDEO'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+        switch(e.key){
+          case 'ArrowRight': move(1); break
+          case 'ArrowLeft': move(-1); break
+          case 'Home': setIndex(0); break
+          case 'End': setIndex(reels.length-1); break
+          default: return
+        }
+        e.preventDefault()
       }}>
       <div className="viewerHead"><small>Wedding reel · 0{index+1} / 0{reels.length}</small>
         <button aria-label="Close" onClick={()=>viewer.current.close()}>×</button>

@@ -73,7 +73,7 @@ nav a:hover,nav a[aria-current],footer a:hover,.scroll:hover,.place:hover,.viewe
 .heroFoot{position:absolute;bottom:5.5%;left:var(--edge);right:var(--edge);justify-content:flex-end}
 .scroll{position:absolute;left:50%;transform:translateX(-50%);gap:12px;font-size:10px}
 .scroll span{font:22px Georgia}
-.place{gap:10px;font-size:11px}
+.place{gap:10px;font-size:11px;min-height:44px}
 .place svg{color:var(--gold)}
 .inner{min-height:55svh;padding-top:175px;padding-bottom:5vw}
 .inner h1{font-size:clamp(58px,6.8vw,120px);max-width:75vw}
@@ -99,7 +99,7 @@ dialog{background:var(--ink);color:white;padding:0;border:0;width:min(93vw,49svh
 dialog::backdrop{background:#110408e6;backdrop-filter:blur(9px)}
 body:has(dialog[open]){overflow:hidden}
 .viewerHead,.viewerBody{position:absolute;inset:0 0 auto;padding:14px 6%;background:linear-gradient(#14070bae,transparent)}
-.viewerHead button{font-size:30px;line-height:1.25;width:40px}
+.viewerHead button{font-size:30px;line-height:1.25;width:44px;min-height:44px}
 .viewerBody{inset:auto 0 0;padding:24% 6% 6%;background:linear-gradient(transparent,#140308dc 34%,#15040afc)}
 .viewerBody p{font-size:14px;color:#fff5eb;margin:12px 0}
 .viewerActions{justify-content:space-between;font-size:13px;margin-bottom:15px}
