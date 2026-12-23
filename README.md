@@ -12,13 +12,15 @@ npm ci
 npm run dev
 ```
 
-Run `npm run build` followed by `npm test` from the same directory. The tests use an in-memory database and simulate email delivery.
+Run `npm run build` followed by `npm test` from the same directory. The tests simulate email delivery without sending messages.
 
-## Production and enquiries
+## Vercel and enquiries
 
-The build produces client assets in `dist/client` and a Worker in `dist/server/index.js`. Bind the assets as `ASSETS`, bind a D1 database as `DB`, and apply the SQL migrations in `site/drizzle` in filename order. Set the Worker secret `ENQUIRY_INBOX` to the recipient address for ShipMyForm. Without this secret, the Worker saves enquiries and marks email notifications as failed.
+Import the repository on Vercel with `site` as the root directory and the Next.js preset. Leave the build command and output directory at their defaults. The pages are prerendered and `POST /api/enquiries` runs on the server.
 
-The local Next.js preview covers the interface. The Worker handles `/api/enquiries` in production. Site-specific hosting configuration and live enquiries stay out of Git.
+Use [the environment template](site/.env.example) for the seven required settings. In Vercel, add them to Production under Settings → Environment Variables before deploying, then redeploy after any changes. Store the SMTP key as a sensitive variable. Use a Brevo SMTP login and SMTP key with a verified sender. Keep all settings server-side. For local testing, put the values in the ignored `site/.env.local` and restart Next.js.
+
+Both forms send the submitted details to `ENQUIRY_TO_EMAIL` over Brevo SMTP with STARTTLS. The site only confirms success when the relay accepts the message. The Vercel deployment does not save a database copy. Check Brevo’s transactional logs for delivery or bounce status. The earlier Cloudflare deployment is separate.
 
 ## Earlier prototypes
 

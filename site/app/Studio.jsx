@@ -240,18 +240,23 @@ export function Enquiry({partner=false}){
   },[partner])
   async function save(e){
     e.preventDefault()
+    if(busy||delivered)return
     const fields=[...new FormData(form.current)]
     const data=Object.fromEntries(fields)
     if(!/^\+?\d{8,15}$/.test(data.phone.replace(/[ ()-]/g,'')))return setStatus('Please enter a phone number with 8 to 15 digits.')
     if(!data.name.trim())return setStatus('Please enter your name.')
+    if(partner&&!data.business.trim())return setStatus('Please enter your business and speciality.')
+    setStatus('')
     setBusy(true)
     const message=fields.filter(([key,value])=>value&&!['source','consent','phone'].includes(key)).map(([key,value])=>key+' — '+value).join('\n')
     try{
       const r=await fetch('/api/enquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id.current,fields})})
-      if(!r.ok)throw new Error()
+      if(r.status===429)return setStatus('Please wait a minute before trying again, or message us on WhatsApp.')
+      if(r.status===400)return setStatus('Please check your details and consent, then try again.')
+      if(r.status!==204)throw new Error()
       setBrief(message);setDelivered(true)
-      setStatus('Thank you. We’ve received your enquiry. Your date is still subject to availability.')
-    }catch{setStatus('We couldn’t save your brief. Please try again.')}
+      setStatus(partner?'Thank you. Your partnership enquiry has been sent.':'Thank you. Your enquiry has been sent. Your date is still subject to availability.')
+    }catch{setStatus('We couldn’t confirm delivery. Please try again or message us on WhatsApp.')}
     finally{setBusy(false)}
   }
   const choice=collections.find(c=>c.name===selected)

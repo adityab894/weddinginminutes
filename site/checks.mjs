@@ -1,50 +1,64 @@
-import {DatabaseSync} from 'node:sqlite'
 import {readFileSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
-import worker from './dist/server/index.js'
+import {handleEnquiry} from './lib/enquiries.mjs'
 
-const db=new DatabaseSync(':memory:')
-db.exec(readFileSync('drizzle/0000_enquiries.sql','utf8'))
-db.exec(readFileSync('drizzle/0001_delivery.sql','utf8'))
-const mail=[]
-globalThis.fetch=async (url,req)=>{
-  assert.equal(url,'https://shipmyform.com/to/studio@example.com')
-  mail.push(Object.fromEntries(req.body))
-  return Response.json({ok:true})
-}
-const env={ENQUIRY_INBOX:'studio@example.com',DB:{prepare:sql=>({bind:(...args)=>({run:()=>db.prepare(sql).run(...args)})})}}
 const origin='https://test.example'
-const call=(path,options)=>worker.fetch(new Request(origin+path,options),env)
-const target='/api/enquiries'
-assert.equal((await call(target)).status,405)
-const payload={id:crypto.randomUUID(),fields:[['name','Test'],['consent','on'],['phone','1234567890'],['month','2028-01'],['content','Ritual reels'],['content','Stories']]}
-const submit=async(originHeader=origin)=>{
-  const body=JSON.stringify(payload)
-  return (await call(target,{method:'POST',body,headers:{Origin:originHeader,'Content-Type':'application/json','Content-Length':String(Buffer.byteLength(body))}})).status
+const env={
+  BREVO_SMTP_HOST:'smtp-relay.brevo.com',BREVO_SMTP_PORT:'587',
+  BREVO_SMTP_USER:'user',BREVO_SMTP_PASS:'test-only',
+  BREVO_SENDER_EMAIL:'studio@example.com',BREVO_SENDER_NAME:'Wedding studio',
+  ENQUIRY_TO_EMAIL:'team@example.com'
 }
-assert.equal(await submit('https://other.example'),403)
-assert.equal(await submit(),204)
-assert.equal(await submit(),204)
-assert.equal(db.prepare('SELECT COUNT(*) n FROM enquiries').get().n,1)
-assert.match(db.prepare('SELECT details FROM enquiries').get().details,/Ritual reels.*Stories/)
-payload.fields.push(['website','spam'])
-assert.equal(await submit(),400)
-payload.fields=[['name','Test'],['phone','1234567890'],['business','Studio'],['consent','on']]
-payload.id=crypto.randomUUID()
-assert.equal(await submit(),204)
-assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries WHERE form='partners'").get().n,1)
+const mail=[]
+const transport=options=>({
+  async sendMail(message){
+    assert.equal(options.requireTLS,true)
+    assert.equal(options.port,587)
+    assert.equal(options.auth.user,env.BREVO_SMTP_USER)
+    mail.push(message)
+    return {accepted:[message.to],rejected:[]}
+  }
+})
+const basic=[['name','Test'],['consent','on'],['phone','+91 1234567890']]
+const wedding=[...basic,['source','/contact'],['month','2028-01'],['content','Ritual reels'],['content','Stories'],['message','Two days\nFamily gathering']]
+const partner=[...basic,['source','partners'],['business','Studio']]
+const submit=async(fields,{id=crypto.randomUUID(),headers={},send=transport,config=env}={})=>{
+  const req=new Request(origin+'/api/enquiries',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',...headers},body:JSON.stringify({id,fields})})
+  return (await handleEnquiry(req,config,send)).status
+}
+assert.equal(await submit(wedding,{headers:{Origin:'https://other.example'}}),403)
+assert.equal(await submit(wedding,{headers:{Host:'public.example','X-Forwarded-Proto':'https',Origin:'https://test.example'}}),403)
+assert.equal(await submit(wedding,{headers:{'Content-Type':'text/plain'}}),415)
+assert.equal(await submit(wedding,{headers:{'Content-Length':'40000'}}),413)
+for(const fields of [basic,wedding.slice(2),[...wedding,['website','spam']],[...wedding,['to','other@example.com']],[...wedding,['name','Injected']],partner.slice(0,-1)]){
+  assert.equal(await submit(fields),400)
+}
+const id=crypto.randomUUID()
+assert.deepEqual(await Promise.all([submit(wedding,{id}),submit(wedding,{id})]),[204,204])
+assert.equal(await submit(partner),204)
 assert.equal(mail.length,2)
-assert.equal(mail[0].Deliverables,'Ritual reels, Stories')
-assert.equal(mail[1].Business,'Studio')
-assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries WHERE notification='accepted'").get().n,2)
-globalThis.fetch=async()=>new Response(null,{status:503})
-payload.id=crypto.randomUUID()
-assert.equal(await submit(),204)
-assert.equal(db.prepare("SELECT COUNT(*) n FROM enquiries WHERE notification='failed'").get().n,1)
-for(const route of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest.json')).routes).filter(k=>!k.startsWith('/_'))){
-  const result=await call(route)
-  assert.equal(result.status,200,route)
-  const html=await result.text()
+assert.equal(mail[0].from.address,env.BREVO_SENDER_EMAIL)
+assert.equal(mail[0].to,env.ENQUIRY_TO_EMAIL)
+assert.match(mail[0].text,/WhatsApp: \+911234567890/)
+assert.match(mail[0].text,/Deliverables: Ritual reels, Stories/)
+assert.match(mail[0].text,/Two days\nFamily gathering/)
+assert.match(mail[1].subject,/Partnership/)
+assert.match(mail[1].text,/Business and speciality: Studio/)
+assert.equal(await submit(wedding,{headers:{Host:'public.example','X-Forwarded-Proto':'https',Origin:'https://public.example'}}),204)
+assert.equal(await submit(wedding,{config:{...env,ENQUIRY_TO_EMAIL:''}}),503)
+const retry=crypto.randomUUID()
+assert.equal(await submit(partner,{id:retry,send:()=>({sendMail:async()=>({accepted:[],rejected:['team@example.com']})})}),502)
+assert.equal(await submit(partner,{id:retry}),204)
+const headers={'x-vercel-forwarded-for':'192.0.2.1'}
+for(let i=0;i<5;i++)assert.equal(await submit(wedding,{headers}),204)
+assert.equal(await submit(wedding,{headers}),429)
+const paths=JSON.parse(readFileSync('.next/server/app-paths-manifest.json'))
+assert(paths['/api/enquiries/route'])
+const routes=Object.keys(JSON.parse(readFileSync('.next/prerender-manifest.json')).routes).filter(k=>!k.startsWith('/_'))
+assert(routes.includes('/contact') && routes.includes('/partners'))
+for(const route of routes){
+  const html=readFileSync('.next/server/app'+(route==='/'?'/index':route)+'.html','utf8')
+  assert.doesNotMatch(html,/ShipMyForm|xsmtpsib-/i)
   if(route==='/'){
     assert.match(html,/<button [^>]*aria-haspopup="dialog"[^>]*aria-controls="wedding-films"/)
     assert.match(html,/<dialog [^>]*id="wedding-films"[^>]*closedby="any"/)
@@ -59,8 +73,11 @@ for(const route of Object.keys(JSON.parse(readFileSync('.next/prerender-manifest
   assert(html.includes('href="https://www.instagram.com/wedding_in_minutes/"'))
   assert(html.includes('href="https://api.whatsapp.com/send/?phone=918080505396&amp;text&amp;type=phone_number&amp;app_absent=0"'))
   assert(!html.includes('/creator.webp'))
-  assert(!html.includes(env.ENQUIRY_INBOX))
+  assert(!html.includes(env.ENQUIRY_TO_EMAIL))
   assert.doesNotMatch(html,/Which celebrations should we film|Stock footage by Pexels|Local preview|127\.0\.0\.1|sample information only/i)
-  for(const [,file] of html.matchAll(/(?:src|poster|href)="(\/[^"?]+\.(?:mp4|webp|css|js|woff2))"/g))assert(existsSync('dist/client'+decodeURIComponent(file)),file)
+  for(const [,file] of html.matchAll(/(?:src|poster|href)="(\/[^"?]+\.(?:mp4|webp|css|js|woff2))"/g)){
+    const path = file.startsWith('/_next/') ? '.next'+file.slice(6) : 'public'+file
+    assert(existsSync(decodeURIComponent(path)),file)
+  }
 }
 console.log('Pages, asset references and enquiry submissions passed')

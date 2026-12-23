@@ -3,7 +3,10 @@ out/
 dist/
 .next/
 enquiries/
+!app/api/enquiries/
 .env*
+!.env.example
+.vercel/
 *.log
 *.tmp
 .film-tools/
