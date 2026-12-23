@@ -1,9 +1,0 @@
-node_modules/
-.next/
-enquiries/
-.env*
-*.log
-*.tmp
-.film-tools/
-.encoder/
-

@@ -1,8 +1,19 @@
 node_modules/
-enquiries/
-preview.jpg
-exec-*.png
-check-*.jpg
+out/
+dist/
+.next/
+/enquiries/
+.env*
+!.env.example
+.vercel/
+*.log
+*.tmp
+.film-tools/
+.encoder/
+.openai/hosting.json
+.dev.vars*
+.wrangler/
 
-assets.cjs
-Weddings-in-Minutes.zip
+/next-env.d.ts
+*.tsbuildinfo
+/coverage/
