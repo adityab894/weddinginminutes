@@ -9,6 +9,15 @@ export function Packages() {
       <h2>
         How much of the story <em>should we tell?</em>
       </h2>
+      <fieldset className="packagePicker">
+        <legend>Choose your coverage</legend>
+        {['One event', 'Full day', 'Weekend'].map((label, i) => (
+          <label key={label}>
+            <input type="radio" name="coverage" value={i} defaultChecked={i === 0} />
+            {label}
+          </label>
+        ))}
+      </fieldset>
       <div className="cards">
         {collections.map(({ name, image, line, copy }, i) => (
           <article key={name}>

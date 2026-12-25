@@ -104,7 +104,7 @@ export default function Reels({
                 videos.current[i] = v
               }}
               src={'/videos/hero/' + id + '.mp4'}
-              poster={imagePath(id)}
+              poster={active || i === index || i === outgoing ? imagePath(id) : undefined}
               muted
               playsInline
               controls={controls}

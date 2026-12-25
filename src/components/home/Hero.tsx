@@ -1,8 +1,9 @@
 'use client'
-import { Arrow } from '@/components/ui/Icons'
+import { Arrow, Play } from '@/components/ui/Icons'
 import { useState, useRef } from 'react'
 import { originalReel } from '@/config/social'
 import { reels } from '@/data/reels'
+import { imagePath } from '@/config/images'
 import Reels from '../reels/ReelPlayer'
 import { useVideoPlayer } from '@/hooks/useVideoPlayer'
 export function Hero() {
@@ -23,7 +24,7 @@ export function Hero() {
   function swipe(e: React.TouchEvent<HTMLElement>) {
     const start = touch.current
     touch.current = null
-    if (!start || (e.target as Element).closest('video')) return
+    if (!start || (e.target as Element).closest('dialog, a, button')) return
     const dx = start.clientX - e.changedTouches[0].clientX
     const dy = start.clientY - e.changedTouches[0].clientY
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) move(Math.sign(dx))
@@ -38,6 +39,7 @@ export function Hero() {
       }}
       onTouchEnd={swipe}
     >
+      <link rel="preload" as="image" href={imagePath(reels[0].id)} fetchPriority="high" />
       <Reels
         index={index}
         running={!paused && visible && !watching}
@@ -45,15 +47,15 @@ export function Hero() {
         onBlocked={setPaused}
       />
       <div className="heroText">
-        <small className="eyebrow">Wedding content &amp; social media</small>
+        <small className="eyebrow">Wedding reels &amp; social media</small>
         <h1>
           Your wedding,
           <br />
           <em>shared in minutes.</em>
         </h1>
         <p>
-          We film your rituals, make reels with your friends and manage your social accounts while
-          you celebrate.
+          From the first blessing to the last dance, we film, edit and share your reels while you
+          celebrate.
         </p>
         <div className="heroActions">
           <a className="btn" href="/packages">
@@ -63,7 +65,7 @@ export function Hero() {
       </div>
       <div className="heroFoot">
         <a className="scroll" href="#reels">
-          Scroll to explore <span>↓</span>
+          Scroll to explore <Arrow />
         </a>
         <button
           className="place"
@@ -72,18 +74,7 @@ export function Hero() {
           aria-haspopup="dialog"
           aria-controls="wedding-films"
         >
-          <svg
-            width="18"
-            height="17"
-            viewBox="0 0 20 18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            aria-hidden="true"
-          >
-            <rect x="1" y="1" width="18" height="16" rx="2" />
-            <path d="M5 1v16M15 1v16M1 6h4M1 12h4M15 6h4M15 12h4M5 9h10" />
-          </svg>
+          <Play />
           <span key={id}>{title}</span>
         </button>
       </div>
