@@ -3,7 +3,6 @@ import { useState, useRef, useEffect } from 'react'
 import { imagePath } from '@/config/images'
 import { reels } from '@/data/reels'
 import { saveData } from '@/hooks/useVideoPlayer'
-const fadeMs = 1000
 
 // Keep the previous player opaque and playing until the incoming clip has a
 // decoded frame and has completely covered it. This also covers slow seeks.
@@ -11,15 +10,18 @@ export default function Reels({
   index,
   running,
   viewer = false,
+  phone = false,
   onAdvance,
   onBlocked,
 }: {
   index: number
   running: boolean
   viewer?: boolean
+  phone?: boolean
   onAdvance?: () => void
   onBlocked?: (blocked: boolean) => void
 }) {
+  const fadeMs = phone ? 380 : 1000
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const [front, setFront] = useState(index)
   const [outgoing, setOutgoing] = useState<number | null>(null)
@@ -68,7 +70,7 @@ export default function Reels({
     const delay = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : fadeMs
     const timer = setTimeout(() => setOutgoing(null), delay)
     return () => clearTimeout(timer)
-  }, [outgoing])
+  }, [outgoing, fadeMs])
 
   useEffect(() => {
     videos.current.forEach((v, i) => {
@@ -86,7 +88,7 @@ export default function Reels({
   }
   return (
     <div
-      className={viewer ? 'projection' : 'cinema'}
+      className={viewer ? 'projection' : phone ? 'phoneReels' : 'cinema'}
       style={{ '--fade': fadeMs + 'ms' } as React.CSSProperties}
     >
       {reels.map(({ id, alt }, i) => {
@@ -107,10 +109,11 @@ export default function Reels({
               poster={active || i === index || i === outgoing ? imagePath(id) : undefined}
               muted
               playsInline
+              loop={phone}
               controls={controls}
               tabIndex={controls ? 0 : -1}
               aria-label={alt}
-              preload={started && running && i === next && !saveData() ? 'auto' : 'none'}
+              preload={!phone && started && running && i === next && !saveData() ? 'auto' : 'none'}
               onTimeUpdate={(e) => update(i, e.currentTarget)}
               onEnded={() => {
                 if (active && running && index === i) onAdvance?.()

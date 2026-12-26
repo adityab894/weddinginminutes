@@ -2,6 +2,7 @@ import { PageSection } from '@/components/layout/PageSection'
 import { pageMetadata } from '@/lib/metadata'
 import { Hero } from '@/components/home/Hero'
 import { Gallery } from '@/components/home/ReelGallery'
+import { PhoneShowcase } from '@/components/home/PhoneShowcase'
 import { Packages } from '@/components/home/Packages'
 import { FAQ } from '@/components/home/FAQ'
 import { Services } from '@/components/home/Services'
@@ -13,6 +14,7 @@ export default function Page() {
     <PageSection>
       <Hero />
       <Gallery />
+      <PhoneShowcase />
       <Services />
       <Packages />
       <FAQ />
